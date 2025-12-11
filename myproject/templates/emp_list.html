@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee List</title>
+</head>
+<body>
+
+<h1>Employee List</h1>
+{% csrf token %}
+<ul>
+    {% for emp in emps %}
+        <li>
+            {{ emp.name }} |
+            {{ emp.age }} |
+            {{ emp.email }} <br>
+
+            {% if emp.img %}
+                <img src="{{ emp.img.url }}" alt="{{ emp.name }}" width="150">
+            {% else %}
+                <p>No Image</p>
+            {% endif %}
+        </li>
+        <hr>
+    {% endfor %}
+
+</ul>
+
+
+
+
+</body>
+</html>
