@@ -30,14 +30,16 @@ class ProductSerializer(serializers.ModelSerializer):
             'body',
             'price',
             'sale_price',
-            # 'public',
-            # 'path',
-            # 'endpoint',
+            'public',
+             'path',
+              'endpoint',
         ]
     def get_my_user_data(self, obj):
         return {
             "username": obj.user.username
         }
+        
+   
     
     def get_edit_url(self, obj):
         request = self.context.get('request') # self.request

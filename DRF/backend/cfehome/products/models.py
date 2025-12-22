@@ -34,10 +34,28 @@ class Product(models.Model):
     price = models.DecimalField(max_digits=15, default=99.99, decimal_places=2)
     public = models.BooleanField(default=True)
     
+    objects = ProductManager()
     
+    def get_absolute_url(self):
+        return f"/api/products/{self.pk}/"
+    
+    @property
+    def endpoint(self):
+          return self.get_absolute_url()    
+    
+    @property
+    def body(self):
+        return self.content
+    
+    def is_public(self) -> bool:
+        return self.public
     @property
     def sale_price(self):
           return "%.2f" %(float(self.price) * 0.8)
       
     def get_discount(self):
         return "122"  
+    
+    @property
+    def path(self):
+         return f"products/{self.pk}/"   

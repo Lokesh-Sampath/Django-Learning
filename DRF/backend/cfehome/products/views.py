@@ -10,11 +10,13 @@ from api.permissions import IsStaffEditorPermission
 from api.authentication import TokenAuthentication
 from api.mixins import StaffEditorPermissionMixin, UserQuerySetMixin
 from .validators import validate_title_no_hello
+from rest_framework.permissions import IsAuthenticated
+from rest_framework_simplejwt.authentication import JWTAuthentication
 
 
-# =========================
-# Product Detail (GET by ID)
-# =========================
+
+
+
 class ProductDetailAPI(generics.RetrieveAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
@@ -22,9 +24,7 @@ class ProductDetailAPI(generics.RetrieveAPIView):
 product_detail_view = ProductDetailAPI.as_view()
 
 
-# =========================
-# List + Create Products
-# =========================
+
 class ProductListCreateAPI(
     StaffEditorPermissionMixin,
     UserQuerySetMixin,
@@ -32,13 +32,16 @@ class ProductListCreateAPI(
 ):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
-    authentication_classes = [
-        authentication.SessionAuthentication,
-        TokenAuthentication
-    ]
-    permission_classes = [
-        IsStaffEditorPermission
-    ]
+    # authentication_classes = [
+    #     authentication.SessionAuthentication,
+    #     TokenAuthentication
+    # ]
+    # permission_classes = [
+    #     IsStaffEditorPermission
+    # ]
+    
+    authentication_classes = [JWTAuthentication]
+    permission_classes = [IsAuthenticated]
 
     def perform_create(self, serializer):
         email = serializer.validated_data.get('email', None)
